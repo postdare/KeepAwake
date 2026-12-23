@@ -201,9 +201,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func showAbout() {
+        let credits = NSTextView(frame: NSRect(x: 0, y: 0, width: 320, height: 64))
+        credits.isEditable = false
+        credits.isSelectable = true
+        credits.drawsBackground = false
+        credits.textContainerInset = .zero
+        credits.string = "防止 Mac 休眠的菜单栏工具\\nGitHub: github.com/postdare/KeepAwake"
         NSApp.orderFrontStandardAboutPanel(options: [
             .applicationName: "常亮",
             .applicationVersion: "1.0",
+            .credits: credits,
         ])
     }
 
