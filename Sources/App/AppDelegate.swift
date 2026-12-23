@@ -138,6 +138,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             _ = keeper.isActive
             _ = keeper.activeDuration
             _ = keeper.remaining
+            _ = keeper.lastError
         } onChange: { [weak self] in
             Task { @MainActor in
                 guard let self else { return }

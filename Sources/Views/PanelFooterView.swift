@@ -30,8 +30,10 @@ struct PanelFooterView: View {
             } else {
                 Text("无限")
             }
+        } else if let error = keeper.lastError {
+            Text(error)
+                .foregroundStyle(.orange)
         }
-        // 未启用时不显示状态文字，只保留简洁图标与操作入口，避免“未激活”类授权歧义
     }
 
     private func quit() {

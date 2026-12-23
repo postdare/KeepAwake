@@ -8,6 +8,7 @@ final class WakeKeeper {
     private(set) var activeMode: KeepMode?
     private(set) var activeDuration: KeepDuration?
     private(set) var remaining: TimeInterval = 0
+    private(set) var lastError: String?
 
     @ObservationIgnored private var assertionIDs: [IOPMAssertionID] = []
     @ObservationIgnored private var tickTask: Task<Void, Never>?
@@ -22,14 +23,23 @@ final class WakeKeeper {
 
     func start(mode: KeepMode, duration: KeepDuration) {
         stopAssertions()
+        lastError = nil
+        let success: Bool
         switch mode {
         case .both:
-            acquire("PreventUserIdleDisplaySleep")
-            acquire("PreventUserIdleSystemSleep")
+            success = acquire("PreventUserIdleDisplaySleep") && acquire("PreventUserIdleSystemSleep")
         case .task:
-            acquire("PreventUserIdleSystemSleep")
+            success = acquire("PreventUserIdleSystemSleep")
         case .display:
-            acquire("PreventUserIdleDisplaySleep")
+            success = acquire("PreventUserIdleDisplaySleep")
+        }
+        guard success else {
+            stopAssertions()
+            activeMode = nil
+            activeDuration = nil
+            remaining = 0
+            lastError = "系统没有建立保持唤醒断言"
+            return
         }
         activeMode = mode
         activeDuration = duration
@@ -59,6 +69,7 @@ final class WakeKeeper {
         remaining = 0
         tickTask?.cancel()
         tickTask = nil
+        lastError = nil
     }
 
     private func tick() {
@@ -71,7 +82,7 @@ final class WakeKeeper {
         }
     }
 
-    private func acquire(_ type: String) {
+    private func acquire(_ type: String) -> Bool {
         var id: IOPMAssertionID = 0
         let rc = IOPMAssertionCreateWithName(
             type as CFString,
@@ -79,7 +90,9 @@ final class WakeKeeper {
             "KeepAwake" as CFString,
             &id
         )
-        if rc == kIOReturnSuccess { assertionIDs.append(id) }
+        guard rc == kIOReturnSuccess else { return false }
+        assertionIDs.append(id)
+        return true
     }
 
     private func stopAssertions() {
