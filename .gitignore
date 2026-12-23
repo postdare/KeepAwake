@@ -1,0 +1,4 @@
+KeepAwake.app/
+.DS_Store
+.swiftpm/
+.build/
