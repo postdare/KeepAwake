@@ -65,25 +65,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         contentItem.view = contentView
         menu.addItem(contentItem)
 
-        let quitItem = NSMenuItem(title: "退出常亮", action: #selector(quitApp), keyEquivalent: "")
+        let quitItem = NSMenuItem(title: "退出", action: #selector(quitApp), keyEquivalent: "")
         quitItem.target = self
         menu.addItem(quitItem)
         statusMenu = menu
         statusMenu.delegate = self
     }
 
-    /// 最小应用主菜单：为「关于常亮 / 退出常亮 (⌘Q)」提供标准菜单栏命令与键盘快捷键。
+    /// 最小应用主菜单：为「关于 / 退出 (⌘Q)」提供标准菜单栏命令与键盘快捷键。
     /// accessory 应用不显示主菜单栏，但保留 mainMenu 使快捷键在应用前台时生效。
     private func setupMainMenu() {
         let mainMenu = NSMenu()
         let appMenuItem = NSMenuItem()
         mainMenu.addItem(appMenuItem)
         let appMenu = NSMenu()
-        let aboutItem = NSMenuItem(title: "关于常亮", action: #selector(showAbout), keyEquivalent: "")
+        let aboutItem = NSMenuItem(title: "关于", action: #selector(showAbout), keyEquivalent: "")
         aboutItem.target = self
         appMenu.addItem(aboutItem)
         appMenu.addItem(.separator())
-        let quitItem = NSMenuItem(title: "退出常亮", action: #selector(quitApp), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: "退出", action: #selector(quitApp), keyEquivalent: "q")
         quitItem.target = self
         appMenu.addItem(quitItem)
         appMenuItem.submenu = appMenu
@@ -184,11 +184,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // 右键只弹菜单，绝不展开面板
         if panel.isVisible { closePanel() }
         let menu = NSMenu()
-        let aboutItem = NSMenuItem(title: "关于常亮", action: #selector(showAbout), keyEquivalent: "")
+        let aboutItem = NSMenuItem(title: "关于", action: #selector(showAbout), keyEquivalent: "")
         aboutItem.target = self
         menu.addItem(aboutItem)
         menu.addItem(.separator())
-        let quitItem = NSMenuItem(title: "退出常亮", action: #selector(quitApp), keyEquivalent: "")
+        let quitItem = NSMenuItem(title: "退出", action: #selector(quitApp), keyEquivalent: "")
         quitItem.target = self
         menu.addItem(quitItem)
         statusItem.menu = menu

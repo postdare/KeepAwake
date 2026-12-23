@@ -14,8 +14,8 @@ struct PanelFooterView: View {
             Button("退出", action: quit)
                 .buttonStyle(.plain)
                 .focusable(false)
-                .help("退出常亮")
-                .accessibilityLabel("退出常亮")
+                .help("退出")
+                .accessibilityLabel("退出")
         }
         .font(.caption)
         .foregroundStyle(.secondary)
